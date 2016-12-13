@@ -4,3 +4,6 @@ Our team decided to build a Tetris app, which is available at http://tetr.mooo.c
 
 Documentation:
 * [Game Logic](https://github.com/studious-sequoias/studious-sequoias/wiki/Game-Logic)
+
+
+[Continuation](https://github.com/studious-sequoias/studious-sequoias/wiki/Future-Goals)

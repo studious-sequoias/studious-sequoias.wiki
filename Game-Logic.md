@@ -124,19 +124,3 @@ TODO
 Returns `true` if the specified piece will encounter any conflicts with another piece or a vertical boundary if it is drawn at `anchor`.
 Returns `false` otherwise.
 
-
-
-
-//OLD
-#Initialization
-A blank field is initialized at the start of the service.
-It makes use of an array of length x to define the width of the table.
-The array is copied and pushed to the field y times to form the height of the table.  The row MUST be sliced, otherwise a change in one cell of the field will appear in every row of the table.  Lesson learned...
-
-To start a game from within the game controller:
-
-    logic.start()        //Generate an anchor at the top of the field.
-    logic.randomPiece()  //Select and initialize a random piece
-    logic.tick()         //Start the game
-
-

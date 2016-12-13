@@ -1,6 +1,6 @@
 
 #IMPORTANT NOTE ABOUT RENDERING
-The front end makes use of data which is generated and modified with a service, as described in more detail below.  We expected that updating that data within the service would cause the DOM components which referenced it to re-render.  This does happen, but only on the first modification.  Further modifications will not trigger a render automatically.  
+The front end makes use of data which is generated and modified with a service, as described in more detail [below](https://github.com/studious-sequoias/studious-sequoias/wiki/Front-End#organization).  We expected that updating that data within the service would cause the DOM components which referenced it to re-render.  This does happen, but only on the first modification.  Further modifications will not trigger a render automatically.  
 
 Instead, `$scope.$apply` must be invoked within the view's controller.  This problem was patched by passing a callback function to logic service which invokes `$scope.$apply` method.  The logic portion invokes this callback every time data needs to be re-rendered.  Since the view does re-render automatically on the first update, invoking `$scope.$apply` on the first pass will cause an error because it is already running.  Therefore, the controller has a skipFirstRender property which is initially set to true and changed to false on the first pass.  
 

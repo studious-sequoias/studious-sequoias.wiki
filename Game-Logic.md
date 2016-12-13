@@ -43,7 +43,27 @@ Note that square only has one rotation, because all rotations are identical.
 When a piece needs to be rotated, it is simply replace with the next pattern in its sequence, or the first if there is no further pattern.  This is accomplished by invoking `rotatePiece`
 
 
-##Initialization
+#Usage
+Due to a bug described [here](https://github.com/studious-sequoias/studious-sequoias/wiki/Front-End#important-note-about-rendering), logic.renderCB must be assigned a callback within the game controller before a game is started.  If the renderCB is undefined, the game will not work.  The main field and queue to be rendered are passed as arguments to the function each time it is invoked, but this could probably be refactored.  See the [link](https://github.com/studious-sequoias/studious-sequoias/wiki/Front-End#important-note-about-rendering) for more information.
+
+To start a game, invoke `logic.start()`
+
+logic.data is an object exposes the following properties:
+* score
+* level
+* rowsCleared
+* active
+** true when user is playing a game
+** false when demo is playing and when game is over
+* paused
+* ended
+** true when user's game has ended
+** false before user has started a game (demo games are active) and during user games
+
+
+
+OLD:
+Initialization
 A blank field is initialized at the start of the service.
 It makes use of an array of length x to define the width of the table.
 The array is copied and pushed to the field y times to form the height of the table.  The row MUST be sliced, otherwise a change in one cell of the field will appear in every row of the table.  Lesson learned...

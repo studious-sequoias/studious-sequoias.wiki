@@ -48,15 +48,16 @@ Due to a bug described [here](https://github.com/studious-sequoias/studious-sequ
 
 To start a game, invoke `logic.start()`
 
-`logic.data` is an object that exposes the following properties:
-* `score`
-* `level`
-* `rowsCleared`
-* `active`
+##Game state data
+The following properties are available as an interface to the state of the game:
+* `logic.data.score`
+* `logic.data.level`
+* `logic.data.rowsCleared`
+* `logic.data.active`
  * `true` when user is playing a game
  * `false` when demo is playing and when game is over
-* `paused`
-* `ended`
+* `logic.data.paused`
+* `logic.data.ended`
  * `true` when user's game has ended
  * `false` before user has started a game (demo games are active) and during user games
 

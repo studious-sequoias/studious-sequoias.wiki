@@ -44,23 +44,38 @@ When a piece needs to be rotated, it is simply replace with the next pattern in 
 
 
 #Usage
-Due to a bug described [here](https://github.com/studious-sequoias/studious-sequoias/wiki/Front-End#important-note-about-rendering), logic.renderCB must be assigned a callback within the game controller before a game is started.  If the renderCB is undefined, the game will not work.  The main field and queue to be rendered are passed as arguments to the function each time it is invoked, but this could probably be refactored.  See the [link](https://github.com/studious-sequoias/studious-sequoias/wiki/Front-End#important-note-about-rendering) for more information.
+Due to a bug described [here](https://github.com/studious-sequoias/studious-sequoias/wiki/Front-End#important-note-about-rendering), `logic.renderCB` must be assigned a callback within the game controller before a game is started.  If the `renderCB` is undefined, the game will not work.  The main field and queue to be rendered are passed as arguments to the function each time it is invoked, but this could probably be refactored.  See the [link](https://github.com/studious-sequoias/studious-sequoias/wiki/Front-End#important-note-about-rendering) for more information.
 
 To start a game, invoke `logic.start()`
 
-logic.data is an object exposes the following properties:
-* score
-* level
-* rowsCleared
-* active
-** true when user is playing a game
-** false when demo is playing and when game is over
-* paused
-* ended
-** true when user's game has ended
-** false before user has started a game (demo games are active) and during user games
+`logic.data` is an object that exposes the following properties:
+* `score`
+* `level`
+* `rowsCleared`
+* `active`
+ * `true` when user is playing a game
+ * `false` when demo is playing and when game is over
+* `paused`
+* `ended`
+ * `true` when user's game has ended
+ * `false` before user has started a game (demo games are active) and during user games
+
+##User interaction
+The following functions can be mapped to keyboard shortcuts and/or buttons to control the game:
+
+* `logic.moveLeft()`
+* `logic.moveRight()`
+* `logic.moveDown()` (soft drop) moves piece down one row immediately
+* `logic.rotatePiece()` rotates piece 90 degrees clockwise
+* `logic.swapPiece()` swaps the currently falling piece with the one on hold, or the next piece if hold is empty
+* `logic.dropPiece()` (hard drop) moves piece down as far as it will go and locks it into place immediately
+* `logic.togglePause()`
 
 
+#Configuration
+At the top of `services.js` is a configuration section which provides access to some settings which might need to be tuned, such as the dimensions of the field, time settings, and whether ghost is enabled.  Note that changing the size of the field will probably distort the page and require an update to `styles.css`.  
+
+#
 
 OLD:
 Initialization

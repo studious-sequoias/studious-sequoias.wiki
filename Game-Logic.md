@@ -44,8 +44,10 @@ When a piece needs to be rotated, it is simply replace with the next pattern in 
 
 
 #Usage
+##Rendering content
 Due to a bug described [here](https://github.com/studious-sequoias/studious-sequoias/wiki/Front-End#important-note-about-rendering), `logic.renderCB` must be assigned a callback within the game controller before a game is started.  If the `renderCB` is undefined, the game will not work.  The main field and queue to be rendered are passed as arguments to the function each time it is invoked, but this could probably be refactored.  See the [link](https://github.com/studious-sequoias/studious-sequoias/wiki/Front-End#important-note-about-rendering) for more information.
 
+##Start game
 To start a game, invoke `logic.start()`
 
 ##Game state data
@@ -76,10 +78,57 @@ The following functions can be mapped to keyboard shortcuts and/or buttons to co
 #Configuration
 At the top of `services.js` is a configuration section which provides access to some settings which might need to be tuned, such as the dimensions of the field, time settings, and whether ghost is enabled.  Note that changing the size of the field will probably distort the page and require an update to `styles.css`.  
 
-#
+#Internal Functions
+##Initialization
+In addition to [configuration](https://github.com/studious-sequoias/studious-sequoias/wiki/Game-Logic#Configuration) and other initial property assignments, the following methods exist for resetting parts of the game:
 
-OLD:
-Initialization
+###`logic.resetField()`
+Creates a blank field and stores it as `logic.field`
+This is the field described [here](https://github.com/studious-sequoias/studious-sequoias/wiki/Game-Logic#Field).
+It makes `logic.boardHeight` copies `logic.row` - both of which are defined in [configuration](https://github.com/studious-sequoias/studious-sequoias/wiki/Game-Logic#Configuration) - and stores them in an array.
+The row MUST be sliced, otherwise a change in one cell of the field will appear in every row of the table.  Lesson learned...
+
+###`logic.resetAnchor()`
+Changes [`logic.anchor`](https://github.com/studious-sequoias/studious-sequoias/wiki/Game-Logic#Anchor) to point to the top of the field.
+
+###`logic.piece([pieceObject])`
+Accepts optional piece reference.
+Returns an array of coordinates representing the [piece](https://github.com/studious-sequoias/studious-sequoias/wiki/Game-Logic#Piece) passed in or `logic.currentPiece` if `pieceObject` is not supplied.
+
+###`logic.pieceColor([pieceObject])`
+Accepts optional piece reference.
+Returns the color code (string) of the [piece](https://github.com/studious-sequoias/studious-sequoias/wiki/Game-Logic#Piece) passed in or `logic.currentPiece` if `pieceObject` is not supplied.
+
+###`logic.randomPiece()`
+Returns a pieceObject that points to a randomly selected shape in its initial rotation state.
+
+###`logic.nextPiece()`
+Replaces `this.currentPiece` with the next pieceObject in `this.pieceQueue`, then inserts a new random piece into the end of the queue.
+
+###`logic.setValAtCoords(matrix, x, y, val)`
+Changes the value of `matrix` at (`x`, `y`) (`matrix[y][x]`) equal to `val`. 
+
+###`logic.getValAtCoords(matrix, x, y)`
+Returns the value of `matrix` at (`x`, `y`).
+
+###`logic.mapPieceToAnchor(pieceDef, anchor)`
+Returns an array of coordinates occupied by the piece when drawn on the field. 
+
+###`logic.renderField()`
+TODO
+
+###`logic.renderQueue()`
+TODO
+
+###`logic.checkVerticalConflicts(pieceObj, anchor)`
+Returns `true` if the specified piece will encounter any conflicts with another piece or a vertical boundary if it is drawn at `anchor`.
+Returns `false` otherwise.
+
+
+
+
+//OLD
+#Initialization
 A blank field is initialized at the start of the service.
 It makes use of an array of length x to define the width of the table.
 The array is copied and pushed to the field y times to form the height of the table.  The row MUST be sliced, otherwise a change in one cell of the field will appear in every row of the table.  Lesson learned...
